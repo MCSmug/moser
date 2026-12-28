@@ -160,7 +160,8 @@ html:not(.js) .menue-knopf { display: none; }
 .hero__foto figcaption { position: absolute; left: 0; bottom: 0; padding: .5rem 1rem; background: var(--wald-tief); color: var(--text-hell); font-size: var(--groesse-klein); }
 @media (max-width: 900px) {
   .hero { padding-bottom: 0; }
-  .hero__foto { margin: 0 calc(-1 * var(--rand-vw)); min-height: 0; aspect-ratio: 4 / 3; }
+  /* Breite fest angeben: Safari (iPhone) macht den Rahmen sonst 0 px breit */
+  .hero__foto { margin: 0 calc(-1 * var(--rand-vw)); width: calc(100% + 2 * var(--rand-vw)); align-self: start; min-height: 0; aspect-ratio: 4 / 3; }
 }
 
 /* ---------- Fotos ---------- */
