@@ -76,7 +76,7 @@
         "\n\n" + d.nachricht.value.trim();
       var betreff = "Anfrage über die Website" + (liste.length ? ": " + liste.join(", ") : "");
       window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(betreff) + "&body=" + encodeURIComponent(text);
-      meldung.textContent = "Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage. Bitte dort nur noch auf Senden tippen.";
+      meldung.textContent = "Die Anfrage ist vorbereitet. Abgeschickt ist sie erst, wenn Sie die E-Mail selbst senden.";
     });
   }
 

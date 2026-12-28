@@ -38,13 +38,13 @@
 
     var defs = el("defs", {}, svg);
     var muster = el("pattern", { id: "rr-streifen", width: 64, height: 10, patternUnits: "userSpaceOnUse" }, defs);
-    el("rect", { width: 32, height: 10, fill: "#9BD14A" }, muster);
-    el("rect", { x: 32, width: 32, height: 10, fill: "#5E9A2B" }, muster);
+    el("rect", { width: 32, height: 10, fill: "#9AB368" }, muster);
+    el("rect", { x: 32, width: 32, height: 10, fill: "#6E8A45" }, muster);
     t.clipRasen = el("rect", { x: 0, y: 0, width: 0, height: h }, el("clipPath", { id: "rr-rasen" }, defs));
     t.clipStreifen = el("rect", { x: 0, y: 0, width: 0, height: h }, el("clipPath", { id: "rr-streifen-clip" }, defs));
 
     /* vorbereitete Erde mit Krümeln */
-    el("rect", { x: 0, y: erdeOben, width: b, height: h - erdeOben, fill: "#7A5A3C" }, svg);
+    el("rect", { x: 0, y: erdeOben, width: b, height: h - erdeOben + 2, fill: "#7A5A3C" }, svg);
     for (var i = 0; i < b / 9; i++) {
       el("circle", { cx: (zufall() * b).toFixed(1), cy: (erdeOben + 4 + zufall() * 22).toFixed(1),
         r: (0.8 + zufall() * 1.6).toFixed(1), fill: zufall() < 0.5 ? "#5E432B" : "#94714D" }, svg);
@@ -52,23 +52,23 @@
 
     /* ausgelegter Rasen, nur so weit, wie die Rolle schon war */
     var rasen = el("g", { "clip-path": "url(#rr-rasen)" }, svg);
-    el("rect", { x: 0, y: rasenOben, width: b, height: 10, fill: "#7DB83A" }, rasen);
+    el("rect", { x: 0, y: rasenOben, width: b, height: 10, fill: "#82A04F" }, rasen);
     el("rect", { x: 0, y: rasenOben + 8, width: b, height: 2, fill: "#5E432B", opacity: ".5" }, rasen);
     el("rect", { x: 0, y: rasenOben, width: b, height: 8, fill: "url(#rr-streifen)", "clip-path": "url(#rr-streifen-clip)" }, rasen);
     var halme = el("g", {}, rasen);
     for (var gx = 0; gx < b; gx += 6) {
       var hh = 6 + zufall() * 8, neig = (zufall() - 0.5) * 5;
       el("path", { d: "M" + gx + " " + (rasenOben + 1) + " q" + (neig / 2) + " " + (-hh / 2) + " " + neig + " " + (-hh) + " q1 " + (hh / 2) + " 3.5 " + hh + "z",
-        fill: zufall() < 0.5 ? "#8DC63F" : "#6FA834" }, halme);
+        fill: zufall() < 0.5 ? "#A5BE74" : "#7F9C4E" }, halme);
     }
 
-    /* Rasenwalze: Trommel, Bügel, gelber Griff */
+    /* Rasenwalze in Naturstein- und Metalltönen, damit sie auf dem Oliv zu sehen ist, gelber Griff */
     t.walze = el("g", {}, svg);
-    el("path", { d: "M0 0 L-58 -62", stroke: "#2E4535", "stroke-width": 4, "stroke-linecap": "round" }, t.walze);
+    el("path", { d: "M0 0 L-58 -62", stroke: "#DDD8CB", "stroke-width": 4, "stroke-linecap": "round" }, t.walze);
     el("path", { d: "M-66 -62 h17", stroke: "#EDB652", "stroke-width": 7, "stroke-linecap": "round" }, t.walze);
-    el("circle", { r: m.R, fill: "#3F5A47", stroke: "#2E4535", "stroke-width": 2 }, t.walze);
+    el("circle", { r: m.R, fill: "#B9B5A6", stroke: "#F1EEE6", "stroke-width": 2 }, t.walze);
     t.speichen = el("g", {}, t.walze);
-    el("path", { d: "M-13 0H13M0 -13V13", stroke: "#8FA796", "stroke-width": 2.5, "stroke-linecap": "round" }, t.speichen);
+    el("path", { d: "M-13 0H13M0 -13V13", stroke: "#6B6A5E", "stroke-width": 2.5, "stroke-linecap": "round" }, t.speichen);
     el("circle", { r: 4.5, fill: "#EDB652" }, t.walze);
 
     /* Rasenrolle */
@@ -86,8 +86,8 @@
       if (rs > r - 1.3) break;
       d += (d ? "L" : "M") + (Math.cos(w) * rs).toFixed(1) + " " + (Math.sin(w) * rs).toFixed(1);
     }
-    el("path", { d: d, fill: "none", stroke: "#7DB83A", "stroke-width": 2.6, "stroke-linecap": "round" }, g);
-    el("circle", { r: r - 1.3, fill: "none", stroke: "#8DC63F", "stroke-width": 2.6 }, g);
+    el("path", { d: d, fill: "none", stroke: "#82A04F", "stroke-width": 2.6, "stroke-linecap": "round" }, g);
+    el("circle", { r: r - 1.3, fill: "none", stroke: "#A5BE74", "stroke-width": 2.6 }, g);
     el("path", { d: "M0 0L" + (r - 1) + " 0", stroke: "#4E3824", "stroke-width": 1.6 }, g);
   }
 

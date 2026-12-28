@@ -70,7 +70,7 @@
 <section class="innen hero raster">
   <div class="hero__text">
     <h1>Gartenbau in Thalhausen</h1>
-    <p>Andreas Moser aus Thalhausen bei Altomünster baut und pflegt Gärten. Er ist seit 2003 im Beruf und seit 2016 selbständig.</p>
+    <p>Andreas Moser baut Terrassen, Wege und Treppen, pflegt Gärten und schneidet Bäume. Seit 2003 im Beruf, seit 2016 selbständig, mit Sitz bei Altomünster.</p>
     <div class="hero__knoepfe">
       <a class="knopf" href="tel:+4916097743448">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
@@ -97,7 +97,10 @@
 <!-- ================================================
      ABSCHNITT: Leistungen
      Überschrift über die ganze Breite, darunter links ein Foto, rechts
-     die Leistungen. Das Foto wird so hoch wie die Liste.
+     die Leistungen. Das Foto ist mindestens so hoch wie die Liste.
+     Es zeigt nur einen Ausschnitt der Datei (Absperrband, Person und
+     Wasserwaage sind abgeschnitten), geregelt in css/style.css unter
+     „Leistungen“.
      Neue Leistung: einen <div class="leistung">-Block rechts kopieren
      und im Formular ein Kästchen mit demselben Namen ergänzen.
      ================================================ -->
@@ -105,8 +108,8 @@
   <h2>Alles rund um den Garten</h2>
   <div class="leistungen raster">
     <figure class="foto">
-      <img src="bilder/terrasse-bambus-1400.webp" srcset="bilder/terrasse-bambus-800.webp 800w, bilder/terrasse-bambus-1400.webp 1400w, bilder/terrasse-bambus-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 960px" alt="Fertige Terrasse aus dunklen Dielen mit Tisch und Stühlen vor einer Glasfront, davor Bambus in Pflanzgefäßen" width="1400" height="788" loading="lazy">
-      <figcaption>Terrasse aus dunklen Dielen</figcaption>
+      <div class="foto__rahmen"><img src="bilder/vorgarten-stufen-1400.webp" srcset="bilder/vorgarten-stufen-800.webp 800w, bilder/vorgarten-stufen-1400.webp 1400w, bilder/vorgarten-stufen-2400.webp 2400w" sizes="(max-width: 900px) 151vw, 1200px" alt="Dunkle Stufen und davor ein Belag aus dunklen Platten, links und rechts eingefasst mit Granitstelen" width="1400" height="788" loading="lazy"></div>
+      <figcaption>Stufen und Platten, eingefasst mit Granit</figcaption>
     </figure>
     <div class="leistungen__liste">
       <div class="leistung">
@@ -119,19 +122,15 @@
       </div>
       <div class="leistung">
         <h3>Rasen und Pflege</h3>
-        <p>Rasenpflege und Pflege der ganzen Gartenanlage.</p>
+        <p>Nur der Rasen oder der ganze Garten.</p>
       </div>
       <div class="leistung">
         <h3>Bäume</h3>
         <p>Baumschnitt und Baumfällung, auch mit dem Kran.</p>
       </div>
       <div class="leistung">
-        <h3>Erdarbeiten</h3>
-        <p>Zum Beispiel für Terrassen, Wege und Pflanzstreifen.</p>
-      </div>
-      <div class="leistung">
-        <h3>Zaun und Tor</h3>
-        <p>Zäune und Schiebetore aus Metall.</p>
+        <h3>Erdarbeiten, Zaun und Tor</h3>
+        <p>Erdarbeiten sowie Zäune und Schiebetore aus Metall.</p>
       </div>
     </div>
   </div>
@@ -178,8 +177,8 @@
 
 <!-- ================================================
      ABSCHNITT: Über mich
-     Am Rechner links der Bus, rechts der Text, am Handy zuerst der
-     Text. Darunter die Bewertung über die ganze Breite. Das Bus-Foto ist nur 740 px breit und wird deshalb
+     Links der Text, rechts der Bus, am Handy untereinander.
+     Darunter die Bewertung im vollen Wortlaut. Das Bus-Foto ist nur 740 px breit und wird deshalb
      nie größer gezeigt. Sobald ein Porträt von Andreas Moser da ist:
      das Bus-Foto dadurch ersetzen.
      ================================================ -->
@@ -197,8 +196,8 @@
   </div>
   <figure class="stimme">
     <svg class="sterne" viewBox="0 0 128 24" aria-hidden="true"><path id="stern" d="M12 1.6l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2L1.6 9.2l7.2-1z"/><use href="#stern" x="26"/><use href="#stern" x="52"/><use href="#stern" x="78"/><use href="#stern" x="104"/></svg>
-    <blockquote>„Schnelle und nahezu perfekte Arbeit. […] Sehr zu empfehlen!“</blockquote>
-    <figcaption>Eva S. · Google-Bewertung, 5 von 5 Sternen <a href="https://www.google.com/search?q=Gartenwelt+Moser+Thalhausen" target="_blank" rel="noopener">Auf Google ansehen</a></figcaption>
+    <blockquote>„Schnelle und nahezu perfekte Arbeit. Sehr nette Männer, die Hand in Hand arbeiten und eine sehr ordentliche Arbeit machen. Sehr zu empfehlen!“</blockquote>
+    <figcaption>Eva S. · Google-Bewertung, 5 von 5 Sternen <a href="https://www.google.com/maps/place/Gartenwelt+Moser/@48.4205734,11.2158297,17z" target="_blank" rel="noopener">Auf Google ansehen</a></figcaption>
   </figure>
 </section>
 
@@ -209,7 +208,7 @@
      KONTAKTDATEN – Fundstellen bei Änderung:
        1. index.html: Kopf (Knopf Anrufen), Hero (Knopf Anrufen),
           hier im Kontakt (Telefon, E-Mail, Adresse, Maps-Link und
-          die Zeile unter „Anfrage senden“), Fußzeile
+          die Zeile unter dem Knopf im Formular), Fußzeile
        2. index.html, JSON-LD im <head>
        3. impressum.html und datenschutz.html: Kopf, Text, Fußzeile
        4. js/main.js (EMAIL)
@@ -219,7 +218,7 @@
   <h2>Erzählen Sie mir von Ihrem Garten</h2>
   <div class="kontakt raster">
     <div>
-      <p>Am schnellsten geht es per Telefon. Oder Sie schreiben kurz, worum es geht, und ich melde mich mit einem Terminvorschlag.</p>
+      <p>Rufen Sie an oder schreiben Sie kurz, worum es geht.</p>
       <p class="nummer"><a href="tel:+4916097743448" aria-label="Anrufen: 0160 977 43 448">0160&nbsp;977&nbsp;43&nbsp;448</a></p>
     </div>
     <div class="daten">
@@ -246,8 +245,7 @@
           <label class="haken"><input type="checkbox" data-leistung="Terrassen und Naturstein"> Terrassen und Naturstein</label>
           <label class="haken"><input type="checkbox" data-leistung="Rasen und Pflege"> Rasen und Pflege</label>
           <label class="haken"><input type="checkbox" data-leistung="Bäume"> Bäume</label>
-          <label class="haken"><input type="checkbox" data-leistung="Erdarbeiten"> Erdarbeiten</label>
-          <label class="haken"><input type="checkbox" data-leistung="Zaun und Tor"> Zaun und Tor</label>
+          <label class="haken"><input type="checkbox" data-leistung="Erdarbeiten, Zaun und Tor"> Erdarbeiten, Zaun und Tor</label>
           <label class="haken"><input type="checkbox" data-leistung="Etwas anderes"> Etwas anderes</label>
         </div>
       </fieldset>
@@ -257,7 +255,8 @@
       <div class="formular__fuss">
         <label class="haken"><input type="checkbox" name="einwilligung" required aria-describedby="fehler-einwilligung"> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
         <p class="fehler" id="fehler-einwilligung" aria-live="polite"></p>
-        <button class="knopf" type="submit">Anfrage senden</button>
+        <p class="versand">Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage. Dort tippen Sie auf Senden.</p>
+        <button class="knopf" type="submit">Anfrage als E-Mail öffnen</button>
         <p class="meldung" id="meldung" aria-live="polite"></p>
         <p class="ausweich">Klappt das nicht? Schreiben Sie direkt an <a href="mailto:andreas@gartenwelt-moser.de">andreas@gartenwelt-moser.de</a>.</p>
       </div>
