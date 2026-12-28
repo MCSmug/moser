@@ -156,7 +156,7 @@ html:not(.js) .menue-knopf { display: none; }
 .hero__text > p { color: var(--text-hell); }
 .hero__knoepfe { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .hero__foto { position: relative; align-self: stretch; margin: calc(-1 * var(--hero-oben)) calc(-1 * var(--rand-vw)) calc(-1 * var(--hero-oben)) 0; min-height: 34rem; }
-.hero__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 40%; }
+.hero__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 14%; }
 .hero__foto figcaption { position: absolute; left: 0; bottom: 0; padding: .5rem 1rem; background: var(--wald-tief); color: var(--text-hell); font-size: var(--groesse-klein); }
 @media (max-width: 900px) {
   .hero { padding-bottom: 0; }
@@ -181,7 +181,7 @@ html:not(.js) .menue-knopf { display: none; }
 
 /* ---------- Über mich: Text links, Bus rechts, Bewertung darunter ---------- */
 .ueber { align-items: center; }
-.ueber .foto { max-width: 740px; }          /* so breit ist die Datei, größer würde sie unscharf */
+.ueber .foto { max-width: 30rem; }
 .ueber__text p:last-child { margin-bottom: 0; }
 .stimme { margin: clamp(3rem, 6vw, 5rem) 0 0; }
 .stimme .sterne { display: block; width: 8rem; height: 1.5rem; margin-bottom: 1rem; fill: var(--wald); }
@@ -210,7 +210,7 @@ html:not(.js) .menue-knopf { display: none; }
 .galerie .foto--weg img, .galerie .foto--zaun img, .galerie .foto--treppe img { flex: 1 1 0; height: 0; min-height: 0; aspect-ratio: auto; }
 .foto--weg img { object-position: 50% 80%; }
 .foto--treppe img { object-position: 60% 50%; }
-.foto--zaun img { object-position: 22% 50%; }
+.foto--zaun img { object-position: 62% 50%; }
 @media (min-width: 1200px) { .galerie { grid-template-rows: auto 11rem auto; } }
 @media (max-width: 900px) {
   .foto--gross { margin-right: calc(-1 * var(--rand-vw)); }
@@ -310,3 +310,32 @@ html:not(.js) .rollrasen { display: none; }
 .recht h1 { font-size: min(var(--groesse-h2), 8.5vw); }   /* „Datenschutzerklärung“ passt so auch auf 320 px */
 .recht h2 { font-size: var(--groesse-h3); margin-top: 2rem; margin-bottom: .5rem; }
 .recht a { display: inline-block; min-height: 44px; padding-block: .46rem; overflow-wrap: anywhere; }   /* gut mit dem Daumen zu treffen, ohne dass sich Links überlappen */
+
+/* ---------- arbeiten.html: Galerie nach Themen ---------- */
+.mehr { margin: 2.5rem 0 0; }
+.knopf--dunkel { background: var(--wald); border-color: var(--wald); color: var(--weiss); }
+@media (hover: hover) and (pointer: fine) { .knopf--dunkel:hover { background: var(--wald-tief); border-color: var(--wald-tief); } }
+.navi a[aria-current] { color: var(--sonne); }
+.galerie-kopf { padding-block: clamp(2.5rem, 6vw, 4.5rem); background: var(--wald); color: var(--text-hell); }
+.galerie-kopf h1 { color: var(--weiss); }
+.galerie-kopf p { margin: 0; }
+.thema { padding-block: clamp(3rem, 6vw, 4.5rem); }
+.thema:nth-of-type(even) { background: var(--salbei); }
+.thema h2 { margin-bottom: .75rem; }
+.reihe { display: flex; gap: 1.5rem; margin-top: 1.5rem; }
+.reihe .foto { flex: var(--v) 1 0; min-width: 0; }   /* breitere Fotos bekommen mehr Platz, so sind alle gleich hoch */
+.reihe a { display: block; cursor: zoom-in; }
+@media (max-width: 700px) { .reihe { flex-direction: column; } .reihe .foto { flex: none; } }
+.galerie-ende { padding-block: var(--abschnitt) calc(var(--abschnitt) + 2rem); background: var(--wald); color: var(--text-hell); --fokus: var(--sonne); }
+.galerie-ende h2 { color: var(--weiss); }
+.galerie-ende .hero__knoepfe { margin-top: 1.5rem; }
+
+/* Foto groß */
+.gross { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--wald-tief); color: var(--text-hell); --fokus: var(--sonne); }
+.gross[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.gross img { width: 100%; height: 100%; object-fit: contain; }
+.gross p { max-width: none; margin: 0; padding: .9rem 1rem; text-align: center; font-size: var(--groesse-klein); }
+.gross button { position: absolute; width: 48px; height: 48px; border: 0; background: var(--wald-tief); color: var(--weiss); font: 400 2rem/1 var(--schrift-text); cursor: pointer; }
+.gross__zu { top: 0; right: 0; }
+.gross__vor { left: 0; top: calc(50% - 24px); }
+.gross__weiter { right: 0; top: calc(50% - 24px); }

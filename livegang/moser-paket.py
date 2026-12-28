@@ -18,7 +18,7 @@ for datei in ("impressum.html", "datenschutz.html"):
         sys.exit(f"Abbruch: {datei} ist noch nicht geprüft. Nach der Prüfung den Hinweis „entwurf-hinweis“ dort löschen.")
 shutil.copytree(QUELLE, ZIEL)
 
-for datei in ("index.html", "impressum.html", "datenschutz.html"):
+for datei in ("index.html", "arbeiten.html", "impressum.html", "datenschutz.html"):
     p = ZIEL / datei
     s = p.read_text(encoding="utf-8")
     s = re.sub(r'<!-- Nur im Entwurf.*?-->\n(?=<aside)', '', s, flags=re.S)
@@ -26,7 +26,7 @@ for datei in ("index.html", "impressum.html", "datenschutz.html"):
     s = re.sub(r'<!-- Nur im Entwurf.*?-->\n<form name="anmerkung".*?</form>\n', '', s, flags=re.S)
     s = s.replace('<script src="/entwurf/anmerken.js" defer></script>\n', '')
     s = re.sub(r'  <!-- Entwurfsadresse.*?-->\n', '', s)
-    if datei == "index.html":
+    if datei in ("index.html", "arbeiten.html"):
         s = s.replace('  <meta name="robots" content="noindex, nofollow">\n', '')
     else:
         s = s.replace('content="noindex, nofollow"', 'content="noindex, follow"')
@@ -44,7 +44,7 @@ s = re.sub(r'(href|src)="(css/|js/|favicon|impressum|datenschutz)', r'\1="/\2', 
 (ZIEL / "404.html").write_text(s, encoding="utf-8")
 
 (ZIEL / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n")
-(ZIEL / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{URL}</loc></url>\n</urlset>\n')
+(ZIEL / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{URL}</loc></url>\n  <url><loc>{URL}arbeiten.html</loc></url>\n</urlset>\n')
 (ZIEL / ".htaccess").write_text("""ErrorDocument 404 /404.html
 DirectoryIndex index.html
 
@@ -57,7 +57,7 @@ RewriteRule ^ https://www.gartenwelt-moser.de%{REQUEST_URI} [L,R=301]
 # Adressen der alten Seite
 RewriteRule ^index\\.php$ / [NC,L,R=301]
 RewriteRule ^Leistungen\\.php$ /#leistungen [NC,NE,L,R=301]
-RewriteRule ^(Galerie|Slider)\\.php$ /#arbeiten [NC,NE,QSD,L,R=301]
+RewriteRule ^(Galerie|Slider)\\.php$ /arbeiten.html [NC,QSD,L,R=301]
 RewriteRule ^Kontakt\\.php$ /#kontakt [NC,NE,L,R=301]
 RewriteRule ^Impressum\\.php$ /impressum.html [NC,L,R=301]
 RewriteRule ^Datenschutz\\.php$ /datenschutz.html [NC,L,R=301]
