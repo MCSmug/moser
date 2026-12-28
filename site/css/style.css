@@ -1,0 +1,264 @@
+/* =================================================================
+   Gartenwelt Moser · Stylesheet
+   -----------------------------------------------------------------
+   HIER ANPASSEN: Farben, Schriften und Abstände der ganzen Seite.
+   Farbe ändern heißt: Wert hinter dem Doppelpunkt austauschen.
+   ================================================================= */
+:root {
+  /* Gartenfarben */
+  --wald: #3A4A30;            /* dunkles Oliv wie der Bus: Kopf, Hero, Kontakt */
+  --wald-tief: #27331F;       /* noch dunkler: Fußzeile, offenes Menü */
+  --blatt: #BCD48A;           /* Kleegrün: Logo, Haken, Beschriftungen auf Grün */
+  --sonne: #EDB652;           /* warmes Sandgelb: nur Anrufen und Anfragen */
+  --sonne-hell: #F5C871;      /* Gelb beim Darüberfahren */
+  --salbei: #F1EEE6;          /* heller Naturstein: Arbeiten */
+  --salbei-zeile: #F8F6F1;    /* jede zweite Zeile im Formular */
+  --weiss: #FFFFFF;
+
+  /* Text */
+  --text: #20241E;
+  --text-grau: #5A5D53;       /* nur Bildunterschriften */
+  --text-hell: #F5F3EC;       /* Text auf Grün */
+  --text-hell-grau: #C9CEBB;  /* Nebentext auf Grün */
+  --linie: #DDD8CB;
+
+  /* Formular */
+  --feld-grund: #F8F6F1;
+  --feld-rand: #75786A;
+  --feld-platzhalter: #5F6257;
+  --fehler: #B42318;
+
+  /* Nur im Entwurf: blauer Balken und Markierung offener Stellen */
+  --entwurf-blau: #1F3A68;
+  --platzhalter-grund: #FFF3CC;
+  --platzhalter-text: #5A4400;
+  --platzhalter-rand: #D9A400;
+
+  /* Schriften */
+  --schrift-titel: "Bricolage Grotesque", system-ui, sans-serif;
+  --schrift-text: "Work Sans", system-ui, sans-serif;
+
+  /* Fünf Schriftgrößen, mehr nicht */
+  --groesse-klein: 1rem;
+  --groesse-text: 1.125rem;
+  --groesse-h3: 1.375rem;
+  --groesse-h2: clamp(1.875rem, 1.2rem + 2vw, 2.5rem);
+  --groesse-h1: clamp(2.5rem, 0.9rem + 5.6vw, 5.25rem);
+
+  /* Abstände und Raster */
+  --breite: 72rem;                       /* größte Inhaltsbreite */
+  --rand: max(1.25rem, calc((100% - var(--breite)) / 2));
+  --rand-vw: max(1.25rem, calc((100vw - var(--breite)) / 2)); /* gleicher Rand, für Fotos bis an die Kante */
+  --abschnitt: clamp(4rem, 8vw, 6rem);   /* oben und unten in jedem Abschnitt */
+  --spalt: clamp(2rem, 4vw, 3.5rem);     /* Abstand zwischen den zwei Spalten */
+  --radius: 6px;
+  --kopf-hoehe: 4.5rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* ============ Ab hier nur ändern, wenn Sie wissen, was Sie tun ============ */
+
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 600 800; font-display: swap; src: url("../fonts/bricolage-grotesque-600-800.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-weight: 400; font-display: swap; src: url("../fonts/work-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-weight: 600; font-display: swap; src: url("../fonts/work-sans-600.woff2") format("woff2"); }
+
+/* ---------- Grundlagen ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--balken, 0px) + var(--kopf-hoehe) + 1rem);
+  caret-color: var(--wald);
+  accent-color: var(--blatt);
+  --fokus: var(--wald);
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 600px) { :root { --kopf-hoehe: 4rem; } }
+body { margin: 0; background: var(--weiss); color: var(--text); font: 400 var(--groesse-text)/1.65 var(--schrift-text); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; }
+p { margin: 0 0 1rem; max-width: 64ch; }
+h1, h2, h3 { font-family: var(--schrift-titel); font-weight: 750; line-height: 1.04; margin: 0 0 1rem; letter-spacing: -0.02em; color: var(--wald); text-wrap: balance; }
+h1 { font-size: var(--groesse-h1); line-height: 0.98; letter-spacing: -0.03em; }
+h2 { font-size: var(--groesse-h2); }
+h3 { font-size: var(--groesse-h3); letter-spacing: -0.01em; }
+::selection { background: var(--blatt); color: var(--wald); }
+
+/* Fokusrahmen: Grün auf hellen Flächen, Gelb auf dunklen */
+:focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; }
+.kopf, .hero, #kontakt, .fuss, .stimme { --fokus: var(--sonne); }
+.formular { --fokus: var(--wald); }
+
+main:focus { outline: none; }
+.springen { position: absolute; left: -999px; top: 0; z-index: 2147483002; background: var(--sonne); color: var(--wald); padding: .75rem 1rem; font-weight: 600; }
+.springen:focus { position: fixed; left: 1rem; top: .5rem; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Inhalt mittig, Farbflächen gehen über die ganze Breite */
+.innen { padding-inline: var(--rand); }
+.abschnitt { padding-block: var(--abschnitt); }
+
+/* Das eine Raster der Seite: sieben zu fünf */
+.raster { display: grid; grid-template-columns: 7fr 5fr; gap: var(--spalt); }
+.raster > * { min-width: 0; }
+@media (max-width: 900px) { .raster { grid-template-columns: 1fr; } }
+
+/* ---------- Entwurfsbalken (nur im Entwurf, vor Livegang entfernen) ---------- */
+.sw-banner { position: sticky; top: 0; z-index: 2147482998; display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 6px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px)); background: var(--entwurf-blau); color: var(--weiss); font: 600 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+@media (max-width: 600px) { .sw-banner__lang { display: none; } }
+@media (max-height: 560px) { .sw-banner { position: relative; } }
+
+/* ---------- Knöpfe ---------- */
+.knopf { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 50px; padding: .75rem 1.35rem; border-radius: var(--radius); border: 2px solid var(--sonne); background: var(--sonne); color: var(--wald); font: 600 var(--groesse-klein) var(--schrift-text); text-decoration: none; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease; }
+.knopf svg { width: 18px; height: 18px; flex: none; }
+.knopf--hell { background: transparent; border-color: currentColor; color: inherit; }
+.knopf:active, .menue-knopf:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .knopf:hover { background: var(--sonne-hell); border-color: var(--sonne-hell); }
+  .knopf--hell:hover { background: rgba(255, 255, 255, .1); border-color: currentColor; }
+}
+
+/* ---------- Kopf ---------- */
+.kopf { position: sticky; top: var(--balken, 0px); z-index: 40; background: var(--wald); color: var(--text-hell); }
+.kopf__innen { display: flex; align-items: center; gap: .6rem; min-height: var(--kopf-hoehe); }
+.marke { display: flex; align-items: center; gap: .7rem; min-height: 44px; align-self: center; padding-block: .5rem; margin-right: auto; text-decoration: none; line-height: 1.1; }
+.marke b { font: 750 var(--groesse-h3) var(--schrift-titel); letter-spacing: -0.01em; color: var(--weiss); }
+.marke__klee { width: 2.1rem; height: 2.35rem; flex: none; align-self: center; margin-right: -.05rem; fill: var(--blatt); stroke: var(--blatt); }
+.marke span { font-size: var(--groesse-klein); color: var(--text-hell-grau); }
+@media (max-width: 1250px) { .marke span { display: none; } }
+@media (max-width: 480px) { .marke { gap: .45rem; } .marke b { font-size: 1.125rem; } .marke__klee { width: 1.7rem; height: 1.95rem; } }
+.navi { display: flex; align-items: center; gap: 1.5rem; margin-right: 1rem; }
+.navi a { padding-block: .65rem; text-decoration: none; font-weight: 600; font-size: var(--groesse-klein); color: var(--text-hell); }
+.kopf__tel { min-height: 44px; padding: .4rem 1rem; }
+.menue-knopf { display: none; min-height: 44px; padding: .4rem 1rem; border: 2px solid var(--text-hell-grau); border-radius: var(--radius); background: none; color: var(--weiss); font: 600 var(--groesse-klein) var(--schrift-text); cursor: pointer; transition: transform 160ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .navi a:hover { color: var(--sonne); } }
+@media (max-width: 900px) {
+  .menue-knopf { display: block; }
+  .navi { display: none; position: absolute; left: 0; right: 0; top: 100%; margin: 0; flex-direction: column; align-items: stretch; gap: 0; padding: .25rem var(--rand) 1.25rem; background: var(--wald-tief); box-shadow: 0 12px 24px rgba(0, 0, 0, .3); }
+  .navi.offen { display: flex; }
+  .navi a { padding-block: .85rem; }
+}
+@media (max-width: 420px) { .kopf__tel span { display: none; } .kopf__tel { width: 44px; padding: 0; } }
+
+/* Ohne JavaScript: Menü offen in der Kopfzeile, kein Knopf */
+html:not(.js) .menue-knopf { display: none; }
+@media (max-width: 900px) {
+  html:not(.js) .kopf { position: relative; top: 0; }
+  html:not(.js) .kopf__innen { flex-wrap: wrap; padding-bottom: .5rem; }
+  html:not(.js) .navi { display: flex; position: static; order: 3; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 0 1.25rem; padding: 0; box-shadow: none; background: none; }
+}
+
+/* ---------- Hero: Text links, Foto bis an den rechten Rand ---------- */
+.hero { --hero-oben: clamp(3rem, 7vw, 6rem); align-items: center; overflow: clip; padding-block: var(--hero-oben); background: var(--wald); color: var(--text-hell); }
+.hero h1 { color: var(--weiss); margin-bottom: 1.5rem; }
+.hero__text > p { color: var(--text-hell); }
+.hero__knoepfe { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.hero__foto { position: relative; align-self: stretch; margin: calc(-1 * var(--hero-oben)) calc(-1 * var(--rand-vw)) calc(-1 * var(--hero-oben)) 0; min-height: 34rem; }
+.hero__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 40%; }
+.hero__foto figcaption { position: absolute; left: 0; bottom: 0; padding: .5rem 1rem; background: var(--wald-tief); color: var(--text-hell); font-size: var(--groesse-klein); }
+@media (max-width: 900px) {
+  .hero { padding-bottom: 0; }
+  .hero__foto { margin: 0 calc(-1 * var(--rand-vw)); min-height: 0; aspect-ratio: 4 / 3; }
+}
+
+/* ---------- Fotos ---------- */
+.foto { margin: 0; }
+.foto img { width: 100%; border-radius: var(--radius); object-fit: cover; }
+.foto figcaption { font-size: var(--groesse-klein); color: var(--text-grau); padding-top: .6rem; }
+
+
+/* ---------- Leistungen ---------- */
+.leistungen { align-items: start; }
+.leistungen__kopf p { margin-bottom: 2rem; }
+.leistung h3 { margin-bottom: .4rem; }
+.leistung p { margin: 0; }
+.leistungen__liste { display: grid; align-content: start; }
+.leistungen__liste .leistung { padding: 1.1rem 0 1.25rem; border-top: 1px solid var(--linie); }
+.leistungen__liste .leistung:first-child { padding-top: 0; border-top: 0; }
+
+/* ---------- Über mich ---------- */
+.ueber { align-items: center; }
+.stimme { margin: 2rem 0 0; padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--wald); color: var(--text-hell); border-radius: var(--radius); }
+.stimme .sterne { margin: 0 0 .75rem; color: var(--sonne); letter-spacing: .15em; }
+.stimme blockquote { margin: 0 0 1rem; font: 750 var(--groesse-h3)/1.35 var(--schrift-titel); color: var(--weiss); letter-spacing: -0.01em; }
+.stimme figcaption { font-size: var(--groesse-klein); color: var(--text-hell-grau); }
+.stimme a { color: var(--text-hell); }
+
+/* ---------- Arbeiten (Galerie) ---------- */
+#arbeiten { background: var(--salbei); }
+#arbeiten h2 { margin-bottom: 2rem; }
+.galerie { align-items: start; row-gap: 2.5rem; }
+.galerie .foto img { height: clamp(16rem, 36vw, 32rem); }
+.galerie .foto:nth-child(2) img { object-position: 50% 80%; }   /* Weg */
+.galerie .foto:nth-child(4) img { object-position: 50% 70%; }   /* Treppe */
+.galerie .foto:nth-child(6) img { object-position: 35% 50%; }   /* Zaun mit Pflanzstreifen */
+@media (max-width: 900px) { .galerie .foto img { height: auto; aspect-ratio: 4 / 3; } }
+
+/* ---------- Kontakt ---------- */
+#kontakt { background: var(--wald); color: var(--text-hell); }
+#kontakt h2 { color: var(--weiss); }
+.kontakt { align-items: start; }
+.daten { margin-top: 1.75rem; display: grid; gap: .6rem; max-width: 30rem; }
+.daten > div { padding: .8rem 1rem; background: rgba(255, 255, 255, .07); border-radius: var(--radius); }
+.daten small { display: block; font-size: var(--groesse-klein); font-weight: 600; color: var(--blatt); }
+.daten a { color: var(--weiss); overflow-wrap: anywhere; }
+
+/* Anfrageformular */
+.formular { background: var(--weiss); color: var(--text); border-radius: var(--radius); overflow: hidden; }
+.formular__titel { margin: 0; padding: 1.25rem 1rem .25rem; font: 750 var(--groesse-h3) var(--schrift-titel); color: var(--wald); }
+.formular__zeile { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-width: 520px) { .formular__zeile { grid-template-columns: 1fr; } }
+.feld { display: block; padding: .65rem 1rem .4rem; }
+.feld small { display: block; font-size: var(--groesse-klein); font-weight: 600; margin-bottom: .2rem; }
+.feld input, .feld textarea { width: 100%; min-height: 44px; padding: .55rem .7rem; border: 1px solid var(--feld-rand); border-radius: var(--radius); background: var(--feld-grund); font: inherit; color: inherit; }
+.feld textarea { min-height: 6.5rem; resize: vertical; }
+.feld input:focus, .feld textarea:focus { outline: none; border-color: var(--wald); box-shadow: 0 0 0 3px var(--blatt); }
+.feld input[aria-invalid="true"] { border-color: var(--fehler); }
+::placeholder { color: var(--feld-platzhalter); opacity: 1; }
+.gruppe { border: 0; margin: 0; padding: .4rem 0 0; min-width: 0; }
+.gruppe legend { padding: 0 1rem; font-size: var(--groesse-klein); font-weight: 600; }
+.liste__raster { display: grid; grid-template-columns: 1fr 1fr; margin: .35rem 1rem 0; border-radius: var(--radius); background: var(--salbei); }
+@media (max-width: 520px) { .liste__raster { grid-template-columns: 1fr; } }
+.haken { display: flex; align-items: center; gap: .75rem; min-height: 50px; padding: .5rem 1rem; cursor: pointer; font-size: var(--groesse-klein); }
+.haken input { appearance: none; -webkit-appearance: none; flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; border: 2px solid var(--wald); border-radius: 5px; background: var(--weiss); cursor: pointer; }
+.haken input::after { content: ""; width: 12px; height: 7px; border-left: 3px solid var(--wald); border-bottom: 3px solid var(--wald); opacity: 0; transform: rotate(-45deg) translate(1px, -1px) scale(.8); transition: opacity 120ms ease-out, transform 120ms var(--ease-out); }
+.haken input:checked { background: var(--blatt); border-color: var(--blatt); }
+.haken input:checked::after { opacity: 1; transform: rotate(-45deg) translate(1px, -1px) scale(1); }
+.haken input[aria-invalid="true"] { border-color: var(--fehler); }
+.formular__fuss { padding: 1rem 1rem 1.25rem; }
+.formular__fuss .haken { align-items: flex-start; padding: 0 0 1rem; }
+.formular__fuss .haken input { margin-top: .15rem; }
+.meldung { margin: .75rem 0 0; font-weight: 600; color: var(--fehler); }
+.meldung.gut { color: var(--wald); }
+.ausweich { font-size: var(--groesse-klein); color: var(--text-grau); margin: .5rem 0 0; }
+.ausweich a { overflow-wrap: anywhere; }
+
+/* Ohne JavaScript: kein Formular (sonst landen Angaben in der Adresszeile) */
+html:not(.js) .formular { display: none; }
+
+/* ---------- Fußzeile ---------- */
+.fuss { padding-block: clamp(3rem, 6vw, 4.5rem) 1.5rem; background: var(--wald-tief); color: var(--text-hell-grau); }
+.fuss__name { margin: 0 0 .5rem; font: 750 var(--groesse-h2)/1.05 var(--schrift-titel); letter-spacing: -0.02em; color: var(--weiss); }
+.fuss__tel { align-self: end; }
+.fuss__tel p { margin: 0 0 .25rem; }
+.fuss__tel a { font: 750 var(--groesse-h3) var(--schrift-titel); color: var(--weiss); text-decoration: none; }
+.fuss__recht { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; margin-top: clamp(2rem, 5vw, 3.5rem); padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .12); font-size: var(--groesse-klein); }
+.fuss__recht a { display: inline-block; min-height: 44px; padding-block: .6rem; color: var(--text-hell); }
+.fuss__recht a + a { margin-left: 1.25rem; }
+
+/* Platzhalter sichtbar markieren (vor Livegang ersetzen) */
+.platzhalter { background: var(--platzhalter-grund); color: var(--platzhalter-text); outline: 1.5px dashed var(--platzhalter-rand); outline-offset: 1px; padding: 0 .25rem; border-radius: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .knopf, .menue-knopf, .haken input::after { transition: none; }
+}
+
+/* ---------- Blickfang Rollrasen (js/rollrasen.js): rollt einmal aus, dann Ruhe ---------- */
+.rollrasen { position: relative; overflow: hidden; background: var(--weiss); }
+.rollrasen svg { display: block; width: 100%; height: 8.5rem; }   /* mindestens so hoch, dass der Walzengriff ganz ins Bild passt */
+html:not(.js) .rollrasen { display: none; }
+
+/* ---------- Impressum und Datenschutz ---------- */
+.recht h1 { font-size: var(--groesse-h2); }
+.recht h2 { font-size: var(--groesse-h3); margin-top: 2rem; margin-bottom: .5rem; }
+.recht a { overflow-wrap: anywhere; }
