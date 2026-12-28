@@ -192,16 +192,18 @@ html:not(.js) .menue-knopf { display: none; }
 #arbeiten { background: var(--salbei); }
 #arbeiten h2 { margin-bottom: 2rem; }
 .foto--gross { margin-left: calc(-1 * var(--rand-vw)); }
-.foto--gross img { aspect-ratio: 2 / 1; max-height: 44rem; object-position: 50% 45%; }
+.foto__rahmen { overflow: hidden; aspect-ratio: 2 / 1; max-height: 44rem; width: 100%; }
+/* Etwas größer als der Rahmen und nach links geschoben: schneidet die überstrahlten Bambusstangen links ab */
+.foto--gross img { width: 145%; max-width: none; height: 100%; margin-left: -45%; object-position: 50% 45%; }
 .foto--gross figcaption { padding-left: var(--rand-vw); }
-/* Weg und Zaun stehen versetzt neben Platten und Tor, die Treppe geht über die ganze Höhe */
-.galerie { display: grid; gap: 2rem; margin-top: 3rem; grid-template-columns: 5fr 5fr 7fr; grid-template-rows: auto 13vw auto; grid-template-areas: "weg platten treppe" "weg zaun treppe" "tor zaun treppe"; }
+/* Weg und Zaun stehen versetzt neben Ausblick und Tor, die Treppe geht über die ganze Höhe */
+.galerie { display: grid; gap: 2rem; margin-top: 3rem; grid-template-columns: 5fr 5fr 7fr; grid-template-rows: auto 13vw auto; grid-template-areas: "weg ausblick treppe" "weg zaun treppe" "tor zaun treppe"; }
 .galerie .foto { display: flex; flex-direction: column; min-width: 0; }
 .galerie .foto img { aspect-ratio: 4 / 3; }
 .foto--weg { grid-area: weg; }
 .foto--tor { grid-area: tor; }
 .foto--treppe { grid-area: treppe; }
-.foto--platten { grid-area: platten; }
+.foto--ausblick { grid-area: ausblick; }
 .foto--zaun { grid-area: zaun; }
 /* Hochformate füllen die Höhe, die die Querformate vorgeben */
 .galerie .foto--weg img, .galerie .foto--zaun img, .galerie .foto--treppe img { flex: 1 1 0; height: 0; min-height: 0; aspect-ratio: auto; }
@@ -211,12 +213,13 @@ html:not(.js) .menue-knopf { display: none; }
 @media (min-width: 1200px) { .galerie { grid-template-rows: auto 11rem auto; } }
 @media (max-width: 900px) {
   .foto--gross { margin-right: calc(-1 * var(--rand-vw)); }
-  .foto--gross img { aspect-ratio: 4 / 3; }
-  .galerie { gap: 1.5rem; margin-top: 2rem; grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: "treppe tor" "treppe platten" "zaun weg"; }
+  .foto__rahmen { aspect-ratio: 4 / 3; max-height: none; }
+  .foto--gross img { width: 100%; margin-left: 0; object-position: 100% 50%; }
+  .galerie { gap: 1.5rem; margin-top: 2rem; grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: "treppe tor" "treppe ausblick" "zaun weg"; }
   .galerie .foto--weg img, .galerie .foto--zaun img { flex: none; height: auto; aspect-ratio: 1; }
 }
 @media (max-width: 600px) {
-  .galerie { gap: 1.5rem 1rem; grid-template-areas: "tor tor" "weg treppe" "platten platten" "zaun zaun"; }
+  .galerie { gap: 1.5rem 1rem; grid-template-areas: "tor tor" "weg treppe" "ausblick ausblick" "zaun zaun"; }
   .galerie .foto--weg img, .galerie .foto--treppe img { flex: none; height: auto; aspect-ratio: 3 / 4; }
   .galerie .foto--zaun img { aspect-ratio: 4 / 3; }
 }
@@ -235,7 +238,7 @@ html:not(.js) .menue-knopf { display: none; }
 /* Anfrageformular */
 .formular { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; padding: 1rem; background: var(--weiss); color: var(--text); }
 .formular__spalte { display: flex; flex-direction: column; min-width: 0; }
-.feld--nachricht { flex: 1; display: flex; flex-direction: column; }
+.feld.feld--nachricht { flex: 1; display: flex; flex-direction: column; }
 .feld--nachricht textarea { flex: 1; }
 @media (max-width: 900px) { .formular { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .formular { padding: .25rem 0; } }
@@ -243,11 +246,15 @@ html:not(.js) .menue-knopf { display: none; }
 .formular__zeile { display: grid; grid-template-columns: 1fr 1fr; }
 @media (max-width: 520px) { .formular__zeile { grid-template-columns: 1fr; } }
 .feld { display: block; padding: .65rem 1rem .4rem; }
+.feld label { display: block; }
 .feld small { display: block; font-size: var(--groesse-klein); font-weight: 600; margin-bottom: .2rem; }
 .feld input, .feld textarea { width: 100%; min-height: 44px; padding: .55rem .7rem; border: 1px solid var(--feld-rand); border-radius: var(--radius); background: var(--feld-grund); font: inherit; color: inherit; }
 .feld textarea { min-height: 6.5rem; resize: vertical; }
 .feld input:focus, .feld textarea:focus { outline: none; border-color: var(--wald); box-shadow: 0 0 0 3px var(--blatt); }
-.feld input[aria-invalid="true"] { border-color: var(--fehler); }
+.feld input[aria-invalid="true"] { border: 2px solid var(--fehler); }
+.feld input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px var(--fehler); }
+.fehler { margin: 0; font-size: var(--groesse-klein); font-weight: 600; line-height: 1.4; color: var(--fehler); }
+.fehler:not(:empty) { margin-top: .4rem; }
 ::placeholder { color: var(--feld-platzhalter); opacity: 1; }
 .gruppe { border: 0; margin: .75rem 0 0; padding: .4rem 0 0; min-width: 0; }
 .gruppe legend { padding: 0 1rem; font-size: var(--groesse-klein); font-weight: 600; }
@@ -259,11 +266,13 @@ html:not(.js) .menue-knopf { display: none; }
 .haken input:checked { background: var(--blatt); border-color: var(--blatt); }
 .haken input:checked::after { opacity: 1; transform: rotate(-45deg) translate(1px, -1px) scale(1); }
 .haken input[aria-invalid="true"] { border-color: var(--fehler); }
+.haken input[aria-invalid="true"]:focus { outline: 3px solid var(--fehler); outline-offset: 2px; }
 .formular__fuss { padding: 1rem 1rem 1.25rem; }
 .formular__fuss .haken { align-items: flex-start; padding: 0 0 1rem; }
 .formular__fuss .haken input { margin-top: .15rem; }
-.meldung { margin: .75rem 0 0; font-weight: 600; color: var(--fehler); }
-.meldung.gut { color: var(--wald); }
+.formular__fuss .haken a { padding-block: .8rem; }
+.formular__fuss .fehler:not(:empty) { margin: 0 0 1rem; }
+.meldung { margin: .75rem 0 0; font-weight: 600; color: var(--wald); }
 .ausweich { font-size: var(--groesse-klein); color: var(--text-grau); margin: .5rem 0 0; }
 .ausweich a { padding-block: .8rem; overflow-wrap: anywhere; }
 
@@ -296,5 +305,4 @@ html:not(.js) .rollrasen { display: none; }
 /* ---------- Impressum und Datenschutz ---------- */
 .recht h1 { font-size: min(var(--groesse-h2), 8.5vw); }   /* „Datenschutzerklärung“ passt so auch auf 320 px */
 .recht h2 { font-size: var(--groesse-h3); margin-top: 2rem; margin-bottom: .5rem; }
-.recht a { overflow-wrap: anywhere; }
-.recht > p:last-child a { padding-block: .8rem; }   /* „Zurück zur Startseite“ gut mit dem Daumen zu treffen */
+.recht a { display: inline-block; min-height: 44px; padding-block: .46rem; overflow-wrap: anywhere; }   /* gut mit dem Daumen zu treffen, ohne dass sich Links überlappen */
