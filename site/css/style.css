@@ -169,10 +169,10 @@ html:not(.js) .menue-knopf { display: none; }
 .foto figcaption { font-size: var(--groesse-klein); color: var(--text-grau); padding-top: .6rem; }
 
 /* ---------- Leistungen: Foto links, so hoch wie die Liste rechts ---------- */
-.leistungen { margin-top: 2.5rem; }
+.leistungen { margin-top: 2rem; }
 .leistungen .foto { display: flex; flex-direction: column; }
-.leistungen .foto img { flex: 1 1 0; min-height: 0; height: 0; }
-.leistungen__liste { display: grid; align-content: start; gap: 1.75rem; }
+.leistungen .foto img { flex: 1 1 0; min-height: 0; height: 0; object-position: 60% 50%; }
+.leistungen__liste { display: grid; align-content: start; gap: 1.25rem; }
 .leistung h3 { margin-bottom: .4rem; }
 .leistung p { margin: 0; }
 @media (max-width: 900px) { .leistungen .foto img { flex: none; height: auto; } }
@@ -193,17 +193,17 @@ html:not(.js) .menue-knopf { display: none; }
 #arbeiten h2 { margin-bottom: 2rem; }
 .foto--gross { margin-left: calc(-1 * var(--rand-vw)); }
 .foto__rahmen { overflow: hidden; aspect-ratio: 2 / 1; max-height: 44rem; width: 100%; }
-/* Etwas größer als der Rahmen und nach links geschoben: schneidet die überstrahlten Bambusstangen links ab */
-.foto--gross img { width: 145%; max-width: none; height: 100%; margin-left: -45%; object-position: 50% 45%; }
+/* Etwas größer als der Rahmen und nach links geschoben: schneidet links die dunklen Bauteile ab, der Pfosten rückt aus der Mitte */
+.foto--gross img { width: 117%; max-width: none; height: 100%; margin-left: -17%; object-position: 50% 30%; }
 .foto--gross figcaption { padding-left: var(--rand-vw); }
-/* Weg und Zaun stehen versetzt neben Ausblick und Tor, die Treppe geht über die ganze Höhe */
-.galerie { display: grid; gap: 2rem; margin-top: 3rem; grid-template-columns: 5fr 5fr 7fr; grid-template-rows: auto 13vw auto; grid-template-areas: "weg ausblick treppe" "weg zaun treppe" "tor zaun treppe"; }
+/* Weg und Zaun stehen versetzt neben Ecke und Tor, die Treppe geht über die ganze Höhe */
+.galerie { display: grid; gap: 2rem; margin-top: 3rem; grid-template-columns: 5fr 5fr 7fr; grid-template-rows: auto 13vw auto; grid-template-areas: "weg ecke treppe" "weg zaun treppe" "tor zaun treppe"; }
 .galerie .foto { display: flex; flex-direction: column; min-width: 0; }
 .galerie .foto img { aspect-ratio: 4 / 3; }
 .foto--weg { grid-area: weg; }
 .foto--tor { grid-area: tor; }
 .foto--treppe { grid-area: treppe; }
-.foto--ausblick { grid-area: ausblick; }
+.foto--ecke { grid-area: ecke; }
 .foto--zaun { grid-area: zaun; }
 /* Hochformate füllen die Höhe, die die Querformate vorgeben */
 .galerie .foto--weg img, .galerie .foto--zaun img, .galerie .foto--treppe img { flex: 1 1 0; height: 0; min-height: 0; aspect-ratio: auto; }
@@ -214,12 +214,11 @@ html:not(.js) .menue-knopf { display: none; }
 @media (max-width: 900px) {
   .foto--gross { margin-right: calc(-1 * var(--rand-vw)); }
   .foto__rahmen { aspect-ratio: 4 / 3; max-height: none; }
-  .foto--gross img { width: 100%; margin-left: 0; object-position: 100% 50%; }
-  .galerie { gap: 1.5rem; margin-top: 2rem; grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: "treppe tor" "treppe ausblick" "zaun weg"; }
+  .galerie { gap: 1.5rem; margin-top: 2rem; grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: "treppe tor" "treppe ecke" "zaun weg"; }
   .galerie .foto--weg img, .galerie .foto--zaun img { flex: none; height: auto; aspect-ratio: 1; }
 }
 @media (max-width: 600px) {
-  .galerie { gap: 1.5rem 1rem; grid-template-areas: "tor tor" "weg treppe" "ausblick ausblick" "zaun zaun"; }
+  .galerie { gap: 1.5rem 1rem; grid-template-areas: "tor tor" "weg treppe" "ecke ecke" "zaun zaun"; }
   .galerie .foto--weg img, .galerie .foto--treppe img { flex: none; height: auto; aspect-ratio: 3 / 4; }
   .galerie .foto--zaun img { aspect-ratio: 4 / 3; }
 }
@@ -261,6 +260,7 @@ html:not(.js) .menue-knopf { display: none; }
 .liste__raster { display: grid; grid-template-columns: 1fr 1fr; margin: .35rem 1rem 0; border-radius: var(--radius); background: var(--salbei); }
 @media (max-width: 520px) { .liste__raster { grid-template-columns: 1fr; } }
 .haken { display: flex; align-items: center; gap: .75rem; min-height: 50px; padding: .5rem 1rem; cursor: pointer; font-size: var(--groesse-klein); }
+.liste__raster .haken { gap: .6rem; padding-inline: .7rem; }
 .haken input { appearance: none; -webkit-appearance: none; flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; border: 2px solid var(--wald); border-radius: var(--radius); background: var(--weiss); cursor: pointer; }
 .haken input::after { content: ""; width: 12px; height: 7px; border-left: 3px solid var(--wald); border-bottom: 3px solid var(--wald); opacity: 0; transform: rotate(-45deg) translate(1px, -1px) scale(.8); transition: opacity 120ms ease-out, transform 120ms var(--ease-out); }
 .haken input:checked { background: var(--blatt); border-color: var(--blatt); }
