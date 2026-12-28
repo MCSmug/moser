@@ -38,11 +38,12 @@
   --schrift-titel: "Bricolage Grotesque", system-ui, sans-serif;
   --schrift-text: "Work Sans", system-ui, sans-serif;
 
-  /* Fünf Schriftgrößen, mehr nicht */
+  /* Sechs Schriftgrößen, mehr nicht */
   --groesse-klein: 1rem;
   --groesse-text: 1.125rem;
   --groesse-h3: 1.375rem;
-  --groesse-h2: clamp(1.875rem, 1.2rem + 2vw, 2.5rem);
+  --groesse-zitat: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem);  /* Bewertung, Name und Telefon in der Fußzeile */
+  --groesse-h2: clamp(1.875rem, 1.3rem + 2.75vw, 3.5rem);
   --groesse-h1: clamp(2.5rem, 0.9rem + 5.6vw, 5.25rem);
 
   /* Abstände und Raster */
@@ -51,7 +52,7 @@
   --rand-vw: max(1.25rem, calc((100vw - var(--breite)) / 2)); /* gleicher Rand, für Fotos bis an die Kante */
   --abschnitt: clamp(4rem, 8vw, 6rem);   /* oben und unten in jedem Abschnitt */
   --spalt: clamp(2rem, 4vw, 3.5rem);     /* Abstand zwischen den zwei Spalten */
-  --radius: 6px;
+  --radius: 0;                           /* alles eckig */
   --kopf-hoehe: 4.5rem;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -77,6 +78,7 @@ body { margin: 0; background: var(--weiss); color: var(--text); font: 400 var(--
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 3px; }
 p { margin: 0 0 1rem; max-width: 64ch; }
+p, figcaption { text-wrap: pretty; }
 h1, h2, h3 { font-family: var(--schrift-titel); font-weight: 750; line-height: 1.04; margin: 0 0 1rem; letter-spacing: -0.02em; color: var(--wald); text-wrap: balance; }
 h1 { font-size: var(--groesse-h1); line-height: 0.98; letter-spacing: -0.03em; }
 h2 { font-size: var(--groesse-h2); }
@@ -85,7 +87,7 @@ h3 { font-size: var(--groesse-h3); letter-spacing: -0.01em; }
 
 /* Fokusrahmen: Grün auf hellen Flächen, Gelb auf dunklen */
 :focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; }
-.kopf, .hero, #kontakt, .fuss, .stimme { --fokus: var(--sonne); }
+.kopf, .hero, #kontakt, .fuss { --fokus: var(--sonne); }
 .formular { --fokus: var(--wald); }
 
 main:focus { outline: none; }
@@ -98,7 +100,7 @@ main:focus { outline: none; }
 .innen { padding-inline: var(--rand); }
 .abschnitt { padding-block: var(--abschnitt); }
 
-/* Das eine Raster der Seite: sieben zu fünf */
+/* Das Raster der Seite: sieben zu fünf */
 .raster { display: grid; grid-template-columns: 7fr 5fr; gap: var(--spalt); }
 .raster > * { min-width: 0; }
 @media (max-width: 900px) { .raster { grid-template-columns: 1fr; } }
@@ -166,46 +168,78 @@ html:not(.js) .menue-knopf { display: none; }
 .foto img { width: 100%; border-radius: var(--radius); object-fit: cover; }
 .foto figcaption { font-size: var(--groesse-klein); color: var(--text-grau); padding-top: .6rem; }
 
-
-/* ---------- Leistungen ---------- */
-.leistungen { align-items: start; }
-.leistungen__kopf p { margin-bottom: 2rem; }
+/* ---------- Leistungen: Foto links, so hoch wie die Liste rechts ---------- */
+.leistungen { margin-top: 2.5rem; }
+.leistungen .foto { display: flex; flex-direction: column; }
+.leistungen .foto img { flex: 1 1 0; min-height: 0; height: 0; }
+.leistungen__liste { display: grid; align-content: start; gap: 1.75rem; }
 .leistung h3 { margin-bottom: .4rem; }
 .leistung p { margin: 0; }
-.leistungen__liste { display: grid; align-content: start; }
-.leistungen__liste .leistung { padding: 1.1rem 0 1.25rem; border-top: 1px solid var(--linie); }
-.leistungen__liste .leistung:first-child { padding-top: 0; border-top: 0; }
+@media (max-width: 900px) { .leistungen .foto img { flex: none; height: auto; } }
 
-/* ---------- Über mich ---------- */
+/* ---------- Über mich: Bus links, Text rechts, Bewertung darunter ---------- */
 .ueber { align-items: center; }
-.stimme { margin: 2rem 0 0; padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--wald); color: var(--text-hell); border-radius: var(--radius); }
-.stimme .sterne { margin: 0 0 .75rem; color: var(--sonne); letter-spacing: .15em; }
-.stimme blockquote { margin: 0 0 1rem; font: 750 var(--groesse-h3)/1.35 var(--schrift-titel); color: var(--weiss); letter-spacing: -0.01em; }
-.stimme figcaption { font-size: var(--groesse-klein); color: var(--text-hell-grau); }
-.stimme a { color: var(--text-hell); }
+.ueber .foto { max-width: 740px; }          /* so breit ist die Datei, größer würde sie unscharf */
+.ueber__text p:last-child { margin-bottom: 0; }
+@media (min-width: 901px) { .ueber .foto { order: -1; } }
+.stimme { margin: clamp(3rem, 6vw, 5rem) 0 0; }
+.stimme .sterne { display: block; width: 8rem; height: 1.5rem; margin-bottom: 1rem; fill: var(--wald); }
+.stimme blockquote { margin: 0 0 1rem; font: 750 var(--groesse-zitat)/1.2 var(--schrift-titel); color: var(--wald); letter-spacing: -0.02em; text-wrap: balance; }
+.stimme figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; font-size: var(--groesse-klein); }
+.stimme a { display: inline-block; padding-block: .6rem; }
 
-/* ---------- Arbeiten (Galerie) ---------- */
+/* ---------- Arbeiten: ein großes Foto bis an den linken Bildschirmrand, fünf kleinere darunter ---------- */
 #arbeiten { background: var(--salbei); }
 #arbeiten h2 { margin-bottom: 2rem; }
-.galerie { align-items: start; row-gap: 2.5rem; }
-.galerie .foto img { height: clamp(16rem, 36vw, 32rem); }
-.galerie .foto:nth-child(2) img { object-position: 50% 80%; }   /* Weg */
-.galerie .foto:nth-child(4) img { object-position: 50% 70%; }   /* Treppe */
-.galerie .foto:nth-child(6) img { object-position: 35% 50%; }   /* Zaun mit Pflanzstreifen */
-@media (max-width: 900px) { .galerie .foto img { height: auto; aspect-ratio: 4 / 3; } }
+.foto--gross { margin-left: calc(-1 * var(--rand-vw)); }
+.foto--gross img { aspect-ratio: 2 / 1; max-height: 44rem; object-position: 50% 45%; }
+.foto--gross figcaption { padding-left: var(--rand-vw); }
+/* Weg und Zaun stehen versetzt neben Platten und Tor, die Treppe geht über die ganze Höhe */
+.galerie { display: grid; gap: 2rem; margin-top: 3rem; grid-template-columns: 5fr 5fr 7fr; grid-template-rows: auto 13vw auto; grid-template-areas: "weg platten treppe" "weg zaun treppe" "tor zaun treppe"; }
+.galerie .foto { display: flex; flex-direction: column; min-width: 0; }
+.galerie .foto img { aspect-ratio: 4 / 3; }
+.foto--weg { grid-area: weg; }
+.foto--tor { grid-area: tor; }
+.foto--treppe { grid-area: treppe; }
+.foto--platten { grid-area: platten; }
+.foto--zaun { grid-area: zaun; }
+/* Hochformate füllen die Höhe, die die Querformate vorgeben */
+.galerie .foto--weg img, .galerie .foto--zaun img, .galerie .foto--treppe img { flex: 1 1 0; height: 0; min-height: 0; aspect-ratio: auto; }
+.foto--weg img { object-position: 50% 80%; }
+.foto--treppe img { object-position: 60% 50%; }
+.foto--zaun img { object-position: 22% 50%; }
+@media (min-width: 1200px) { .galerie { grid-template-rows: auto 11rem auto; } }
+@media (max-width: 900px) {
+  .foto--gross { margin-right: calc(-1 * var(--rand-vw)); }
+  .foto--gross img { aspect-ratio: 4 / 3; }
+  .galerie { gap: 1.5rem; margin-top: 2rem; grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: "treppe tor" "treppe platten" "zaun weg"; }
+  .galerie .foto--weg img, .galerie .foto--zaun img { flex: none; height: auto; aspect-ratio: 1; }
+}
+@media (max-width: 600px) {
+  .galerie { gap: 1.5rem 1rem; grid-template-areas: "tor tor" "weg treppe" "platten platten" "zaun zaun"; }
+  .galerie .foto--weg img, .galerie .foto--treppe img { flex: none; height: auto; aspect-ratio: 3 / 4; }
+  .galerie .foto--zaun img { aspect-ratio: 4 / 3; }
+}
 
-/* ---------- Kontakt ---------- */
-#kontakt { background: var(--wald); color: var(--text-hell); }
+/* ---------- Kontakt: Nummer groß, Formular über die ganze Breite ---------- */
+#kontakt { background: var(--wald); color: var(--text-hell); padding-bottom: calc(var(--abschnitt) + 2rem); }  /* Platz für die Rasenkante */
 #kontakt h2 { color: var(--weiss); }
-.kontakt { align-items: start; }
-.daten { margin-top: 1.75rem; display: grid; gap: .6rem; max-width: 30rem; }
-.daten > div { padding: .8rem 1rem; background: rgba(255, 255, 255, .07); border-radius: var(--radius); }
-.daten small { display: block; font-size: var(--groesse-klein); font-weight: 600; color: var(--blatt); }
-.daten a { color: var(--weiss); overflow-wrap: anywhere; }
+.kontakt { align-items: start; row-gap: 1rem; margin-bottom: 2.5rem; }
+.nummer { margin: 1.5rem 0 0; max-width: none; }
+.nummer a { display: inline-block; padding-block: .1em; font: 750 min(var(--groesse-h1), 10.4vw)/1 var(--schrift-titel); letter-spacing: -0.03em; color: var(--sonne); text-decoration-thickness: .05em; text-underline-offset: .14em; }
+.daten { display: grid; justify-items: start; }
+.daten p { margin: 0 0 .25rem; }
+.daten a { padding-block: .45rem; color: var(--weiss); overflow-wrap: anywhere; }
+@media (hover: hover) and (pointer: fine) { .nummer a:hover { color: var(--sonne-hell); } }
 
 /* Anfrageformular */
-.formular { background: var(--weiss); color: var(--text); border-radius: var(--radius); overflow: hidden; }
-.formular__titel { margin: 0; padding: 1.25rem 1rem .25rem; font: 750 var(--groesse-h3) var(--schrift-titel); color: var(--wald); }
+.formular { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; padding: 1rem; background: var(--weiss); color: var(--text); }
+.formular__spalte { display: flex; flex-direction: column; min-width: 0; }
+.feld--nachricht { flex: 1; display: flex; flex-direction: column; }
+.feld--nachricht textarea { flex: 1; }
+@media (max-width: 900px) { .formular { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .formular { padding: .25rem 0; } }
+.formular__titel { grid-column: 1 / -1; margin: 0; padding: 1rem 1rem .25rem; font: 750 var(--groesse-h3) var(--schrift-titel); color: var(--wald); }
 .formular__zeile { display: grid; grid-template-columns: 1fr 1fr; }
 @media (max-width: 520px) { .formular__zeile { grid-template-columns: 1fr; } }
 .feld { display: block; padding: .65rem 1rem .4rem; }
@@ -215,12 +249,12 @@ html:not(.js) .menue-knopf { display: none; }
 .feld input:focus, .feld textarea:focus { outline: none; border-color: var(--wald); box-shadow: 0 0 0 3px var(--blatt); }
 .feld input[aria-invalid="true"] { border-color: var(--fehler); }
 ::placeholder { color: var(--feld-platzhalter); opacity: 1; }
-.gruppe { border: 0; margin: 0; padding: .4rem 0 0; min-width: 0; }
+.gruppe { border: 0; margin: .75rem 0 0; padding: .4rem 0 0; min-width: 0; }
 .gruppe legend { padding: 0 1rem; font-size: var(--groesse-klein); font-weight: 600; }
 .liste__raster { display: grid; grid-template-columns: 1fr 1fr; margin: .35rem 1rem 0; border-radius: var(--radius); background: var(--salbei); }
 @media (max-width: 520px) { .liste__raster { grid-template-columns: 1fr; } }
 .haken { display: flex; align-items: center; gap: .75rem; min-height: 50px; padding: .5rem 1rem; cursor: pointer; font-size: var(--groesse-klein); }
-.haken input { appearance: none; -webkit-appearance: none; flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; border: 2px solid var(--wald); border-radius: 5px; background: var(--weiss); cursor: pointer; }
+.haken input { appearance: none; -webkit-appearance: none; flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; border: 2px solid var(--wald); border-radius: var(--radius); background: var(--weiss); cursor: pointer; }
 .haken input::after { content: ""; width: 12px; height: 7px; border-left: 3px solid var(--wald); border-bottom: 3px solid var(--wald); opacity: 0; transform: rotate(-45deg) translate(1px, -1px) scale(.8); transition: opacity 120ms ease-out, transform 120ms var(--ease-out); }
 .haken input:checked { background: var(--blatt); border-color: var(--blatt); }
 .haken input:checked::after { opacity: 1; transform: rotate(-45deg) translate(1px, -1px) scale(1); }
@@ -231,23 +265,24 @@ html:not(.js) .menue-knopf { display: none; }
 .meldung { margin: .75rem 0 0; font-weight: 600; color: var(--fehler); }
 .meldung.gut { color: var(--wald); }
 .ausweich { font-size: var(--groesse-klein); color: var(--text-grau); margin: .5rem 0 0; }
-.ausweich a { overflow-wrap: anywhere; }
+.ausweich a { padding-block: .8rem; overflow-wrap: anywhere; }
 
 /* Ohne JavaScript: kein Formular (sonst landen Angaben in der Adresszeile) */
 html:not(.js) .formular { display: none; }
 
 /* ---------- Fußzeile ---------- */
-.fuss { padding-block: clamp(3rem, 6vw, 4.5rem) 1.5rem; background: var(--wald-tief); color: var(--text-hell-grau); }
-.fuss__name { margin: 0 0 .5rem; font: 750 var(--groesse-h2)/1.05 var(--schrift-titel); letter-spacing: -0.02em; color: var(--weiss); }
-.fuss__tel { align-self: end; }
-.fuss__tel p { margin: 0 0 .25rem; }
-.fuss__tel a { font: 750 var(--groesse-h3) var(--schrift-titel); color: var(--weiss); text-decoration: none; }
-.fuss__recht { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; margin-top: clamp(2rem, 5vw, 3.5rem); padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .12); font-size: var(--groesse-klein); }
+.fuss { position: relative; padding-block: clamp(3rem, 6vw, 4.5rem) 1.5rem; background: var(--wald-tief); color: var(--text-hell-grau); }
+/* Ruhende Rasenkante auf der Fußzeile: ragt in den Abschnitt darüber, dessen Farbe scheint zwischen den Halmen durch */
+.fuss::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 34px; background: url("../bilder/rasenkante.svg") 0 0 repeat-x; pointer-events: none; }
+.fuss__name { margin: 0 0 .5rem; font: 750 var(--groesse-zitat)/1.05 var(--schrift-titel); letter-spacing: -0.02em; color: var(--weiss); }
+.fuss__tel p { margin: 0; }
+.fuss__tel a { display: inline-flex; align-items: center; min-height: 44px; font: 750 var(--groesse-zitat)/1.05 var(--schrift-titel); letter-spacing: -0.02em; color: var(--weiss); text-decoration: none; }
+.fuss__recht { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; margin-top: clamp(2.5rem, 6vw, 4.5rem); font-size: var(--groesse-klein); }
 .fuss__recht a { display: inline-block; min-height: 44px; padding-block: .6rem; color: var(--text-hell); }
 .fuss__recht a + a { margin-left: 1.25rem; }
 
 /* Platzhalter sichtbar markieren (vor Livegang ersetzen) */
-.platzhalter { background: var(--platzhalter-grund); color: var(--platzhalter-text); outline: 1.5px dashed var(--platzhalter-rand); outline-offset: 1px; padding: 0 .25rem; border-radius: 2px; }
+.platzhalter { background: var(--platzhalter-grund); color: var(--platzhalter-text); outline: 1.5px dashed var(--platzhalter-rand); outline-offset: 1px; padding: 0 .25rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .knopf, .menue-knopf, .haken input::after { transition: none; }
@@ -259,6 +294,7 @@ html:not(.js) .formular { display: none; }
 html:not(.js) .rollrasen { display: none; }
 
 /* ---------- Impressum und Datenschutz ---------- */
-.recht h1 { font-size: var(--groesse-h2); }
+.recht h1 { font-size: min(var(--groesse-h2), 8.5vw); }   /* „Datenschutzerklärung“ passt so auch auf 320 px */
 .recht h2 { font-size: var(--groesse-h3); margin-top: 2rem; margin-bottom: .5rem; }
 .recht a { overflow-wrap: anywhere; }
+.recht > p:last-child a { padding-block: .8rem; }   /* „Zurück zur Startseite“ gut mit dem Daumen zu treffen */

@@ -94,19 +94,19 @@
 
 <!-- ================================================
      ABSCHNITT: Leistungen
-     Links ein Foto, rechts die Leistungen. Neue Leistung: einen <div class="leistung">-
-     Block rechts kopieren und im Formular ein Kästchen ergänzen.
+     Überschrift über die ganze Breite, darunter links ein Foto, rechts
+     die Leistungen. Das Foto wird so hoch wie die Liste.
+     Neue Leistung: einen <div class="leistung">-Block rechts kopieren
+     und im Formular ein Kästchen ergänzen.
      ================================================ -->
 <section class="innen abschnitt" id="leistungen">
+  <h2>Leistungen rund um den Garten</h2>
+  <p>Für Privatkunden in Thalhausen, Altomünster und Umgebung.</p>
   <div class="leistungen raster">
-    <div class="leistungen__kopf">
-      <h2>Leistungen für Garten, Terrasse und Einfahrt</h2>
-      <p>Für Privatkunden in Thalhausen, Altomünster und Umgebung.</p>
-      <figure class="foto">
-        <img src="bilder/terrasse-ecke-1400.webp" srcset="bilder/terrasse-ecke-700.webp 700w, bilder/terrasse-ecke-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 640px" alt="Neu gebaute Terrasse über Eck an einem weißen Haus, die Platten in Holzoptik sind an der Ecke auf Gehrung geschnitten" width="1400" height="1050" loading="lazy">
-        <figcaption>Terrasse über Eck, Platten in Holzoptik</figcaption>
-      </figure>
-    </div>
+    <figure class="foto">
+      <img src="bilder/terrasse-ecke-1400.webp" srcset="bilder/terrasse-ecke-700.webp 700w, bilder/terrasse-ecke-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 740px" alt="Neu gebaute Terrasse über Eck an einem weißen Haus, die Platten in Holzoptik sind an der Ecke auf Gehrung geschnitten" width="1400" height="1050" loading="lazy">
+      <figcaption>Terrasse über Eck, Platten in Holzoptik</figcaption>
+    </figure>
     <div class="leistungen__liste">
       <div class="leistung">
         <h3>Gartengestaltung</h3>
@@ -134,34 +134,38 @@
 
 <!-- ================================================
      ABSCHNITT: Arbeiten (Galerie)
-     Neues Foto: einen <figure class="foto">-Block kopieren,
-     Bilddatei in bilder/ legen, alt-Text und Unterschrift anpassen.
+     Oben ein großes Foto bis an den Bildschirmrand, darunter fünf
+     kleinere in einer festen Anordnung.
+     Foto austauschen: <img> und Unterschrift im passenden Block ändern.
+     Der Platz hängt am Namen hinter „foto--“ (weg, tor, treppe,
+     platten, zaun), geregelt in css/style.css unter „Arbeiten“.
+     Weg, Treppe und Zaun stehen dort hoch, Tor und Platten quer.
      ================================================ -->
 <section class="innen abschnitt" id="arbeiten">
   <h2>Aus meiner Arbeit</h2>
-  <div class="galerie raster">
-    <figure class="foto">
-      <img src="bilder/terrasse-ausblick-1400.webp" srcset="bilder/terrasse-ausblick-700.webp 700w, bilder/terrasse-ausblick-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 640px" alt="Terrasse aus großen hellen Platten, eingefasst mit Granit, dahinter Rasen und der Blick über den Ort" width="1400" height="1050" loading="lazy">
-      <figcaption>Terrasse in großen Platten, eingefasst mit Granit</figcaption>
-    </figure>
-    <figure class="foto">
-      <img src="bilder/naturstein-weg-1000.webp" srcset="bilder/naturstein-weg-600.webp 600w, bilder/naturstein-weg-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 640px" alt="Weg aus beigem Naturstein in verschiedenen Plattengrößen zwischen Holzhütte und Beet" width="1000" height="1333" loading="lazy">
-      <figcaption>Weg aus Naturstein</figcaption>
-    </figure>
-    <figure class="foto">
-      <img src="bilder/schiebetor-1400.webp" srcset="bilder/schiebetor-700.webp 700w, bilder/schiebetor-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 640px" alt="Anthrazitfarbenes Schiebetor aus Metall mit passendem Zaun entlang der Straße" width="1400" height="1050" loading="lazy">
+  <figure class="foto foto--gross">
+    <img src="bilder/terrasse-ausblick-1400.webp" srcset="bilder/terrasse-ausblick-700.webp 700w, bilder/terrasse-ausblick-1400.webp 1400w" sizes="(max-width: 1192px) 100vw, calc(50vw + 576px)" alt="Terrasse aus großen hellen Platten, eingefasst mit Granit, dahinter Rasen und der Blick über den Ort" width="1400" height="1050" loading="lazy">
+    <figcaption>Terrasse in großen Platten, eingefasst mit Granit</figcaption>
+  </figure>
+  <div class="galerie">
+    <figure class="foto foto--tor">
+      <img src="bilder/schiebetor-1400.webp" srcset="bilder/schiebetor-700.webp 700w, bilder/schiebetor-1400.webp 1400w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 340px" alt="Anthrazitfarbenes Schiebetor aus Metall mit passendem Zaun entlang der Straße" width="1400" height="1050" loading="lazy">
       <figcaption>Schiebetor mit passendem Zaun</figcaption>
     </figure>
-    <figure class="foto">
-      <img src="bilder/treppe-blocksteinmauer-900.webp" srcset="bilder/treppe-blocksteinmauer-600.webp 600w, bilder/treppe-blocksteinmauer-900.webp 900w" sizes="(max-width: 900px) 100vw, 640px" alt="Außentreppe mit dunklen Stufen neben einer Mauer aus hellen Blocksteinen" width="900" height="1200" loading="lazy">
+    <figure class="foto foto--weg">
+      <img src="bilder/naturstein-weg-1000.webp" srcset="bilder/naturstein-weg-600.webp 600w, bilder/naturstein-weg-1000.webp 1000w" sizes="(max-width: 900px) 60vw, 380px" alt="Weg aus beigem Naturstein in verschiedenen Plattengrößen zwischen Holzhütte und Beet" width="1000" height="1333" loading="lazy">
+      <figcaption>Weg aus Naturstein</figcaption>
+    </figure>
+    <figure class="foto foto--treppe">
+      <img src="bilder/treppe-blocksteinmauer-900.webp" srcset="bilder/treppe-blocksteinmauer-600.webp 600w, bilder/treppe-blocksteinmauer-900.webp 900w" sizes="(max-width: 900px) 60vw, 620px" alt="Außentreppe mit dunklen Stufen neben einer Mauer aus hellen Blocksteinen" width="900" height="1200" loading="lazy">
       <figcaption>Treppe mit Blocksteinmauer</figcaption>
     </figure>
-    <figure class="foto">
-      <img src="bilder/terrasse-dunkel-1400.webp" srcset="bilder/terrasse-dunkel-700.webp 700w, bilder/terrasse-dunkel-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 640px" alt="Terrasse aus dunkelgrauen Platten im Versatz vor einem Haus mit Raffstores" width="1400" height="1050" loading="lazy">
+    <figure class="foto foto--platten">
+      <img src="bilder/terrasse-dunkel-1400.webp" srcset="bilder/terrasse-dunkel-700.webp 700w, bilder/terrasse-dunkel-1400.webp 1400w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 340px" alt="Terrasse aus dunkelgrauen Platten im Versatz vor einem Haus mit Raffstores" width="1400" height="1050" loading="lazy">
       <figcaption>Dunkle Platten im Versatz</figcaption>
     </figure>
-    <figure class="foto">
-      <img src="bilder/zaun-pflanzstreifen-1400.webp" srcset="bilder/zaun-pflanzstreifen-700.webp 700w, bilder/zaun-pflanzstreifen-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 640px" alt="Grüner Gitterzaun, davor ein frisch angelegter Pflanzstreifen am Rand einer Rasenfläche, links die Baggerschaufel" width="1400" height="1050" loading="lazy">
+    <figure class="foto foto--zaun">
+      <img src="bilder/zaun-pflanzstreifen-1400.webp" srcset="bilder/zaun-pflanzstreifen-700.webp 700w, bilder/zaun-pflanzstreifen-1400.webp 1400w" sizes="(max-width: 600px) 100vw, 620px" alt="Grüner Gitterzaun, davor ein frisch angelegter Pflanzstreifen am Rand einer Rasenfläche, links die Baggerschaufel" width="1400" height="1050" loading="lazy">
       <figcaption>Neuer Zaun, der Pflanzstreifen ist vorbereitet</figcaption>
     </figure>
   </div>
@@ -169,50 +173,60 @@
 
 <!-- ================================================
      ABSCHNITT: Über mich
-     Sobald ein Porträt von Andreas Moser da ist: rechts über der
-     Bewertung als <figure class="foto"> einsetzen.
+     Am Rechner links der Bus, rechts der Text, am Handy zuerst der
+     Text. Darunter die Bewertung über die ganze Breite. Das Bus-Foto ist nur 740 px breit und wird deshalb
+     nie größer gezeigt. Sobald ein Porträt von Andreas Moser da ist:
+     das Bus-Foto dadurch ersetzen.
      ================================================ -->
 <section class="innen abschnitt" id="ueber">
   <div class="ueber raster">
-    <div>
+    <div class="ueber__text">
       <h2>Andreas Moser aus Thalhausen</h2>
       <p>Ich bin seit 2003 im Garten- und Landschaftsbau tätig. Mein Fachwissen habe ich bei Gartenbaufirmen erworben, bei denen ich angestellt war, und auf verschiedenen Schulungen und Seminaren erweitert.</p>
       <p>Am 1. September 2016 habe ich den Schritt in die Selbständigkeit gewagt, um eigene Ideen umzusetzen.</p>
-    <figure class="stimme">
-      <p class="sterne" aria-hidden="true">★★★★★</p>
-      <blockquote>„Schnelle und nahezu perfekte Arbeit. […] Sehr zu empfehlen!“</blockquote>
-      <figcaption>Eva S. · Google-Bewertung, 5 von 5 Sternen · <a href="https://www.google.com/search?q=Gartenwelt+Moser+Thalhausen" target="_blank" rel="noopener">Alle Bewertungen auf Google</a></figcaption>
-    </figure>
     </div>
     <figure class="foto">
       <img src="bilder/moser-bus-740.webp" alt="Der dunkelgrüne Bus mit der Aufschrift Gartenwelt Moser hinter einem neuen Zaun mit Gartentür" width="740" height="555" loading="lazy">
       <figcaption>Der Bus von Gartenwelt Moser</figcaption>
     </figure>
   </div>
+  <figure class="stimme">
+    <svg class="sterne" viewBox="0 0 128 24" aria-hidden="true"><path id="stern" d="M12 1.6l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2L1.6 9.2l7.2-1z"/><use href="#stern" x="26"/><use href="#stern" x="52"/><use href="#stern" x="78"/><use href="#stern" x="104"/></svg>
+    <blockquote>„Schnelle und nahezu perfekte Arbeit. […] Sehr zu empfehlen!“</blockquote>
+    <figcaption>Eva S. · Google-Bewertung, 5 von 5 Sternen <a href="https://www.google.com/search?q=Gartenwelt+Moser+Thalhausen" target="_blank" rel="noopener">Alle Bewertungen auf Google</a></figcaption>
+  </figure>
 </section>
 
 <!-- ================================================
      ABSCHNITT: Kontakt
+     Überschrift, darunter die Telefonnummer groß und daneben Adresse
+     und E-Mail, dann das Formular über die ganze Breite.
      KONTAKTDATEN – Fundstellen bei Änderung:
-       1. Kopf (Knopf Anrufen)        2. Hero (Knopf Anrufen)
-       3. hier im Kontakt (Daten und Formular-Fußzeile)
-       4. js/main.js (EMAIL)          5. Fußzeile
-       6. JSON-LD im <head>           7. impressum.html, datenschutz.html
+       1. index.html: Kopf (Knopf Anrufen), Hero (Knopf Anrufen),
+          hier im Kontakt (Telefon, E-Mail, Adresse, Maps-Link und
+          die Zeile unter „Anfrage senden“), Fußzeile
+       2. index.html, JSON-LD im <head>
+       3. impressum.html und datenschutz.html: Kopf, Text, Fußzeile
+       4. js/main.js (EMAIL)
+       5. livegang/moser-paket.py (Telefon auf der Fehlerseite 404)
      ================================================ -->
 <section class="innen abschnitt" id="kontakt">
+  <h2>Erzählen Sie mir von Ihrem Garten</h2>
   <div class="kontakt raster">
     <div>
-      <h2>Erzählen Sie mir von Ihrem Garten</h2>
       <p>Am schnellsten geht es per Telefon. Oder Sie schreiben kurz, worum es geht, und ich melde mich mit einem Terminvorschlag.</p>
-      <div class="daten">
-        <div><small>Telefon</small><a href="tel:+4916097743448">0160 977 43 448</a></div>
-        <div><small>E-Mail</small><a href="mailto:andreas@gartenwelt-moser.de">andreas@gartenwelt-moser.de</a></div>
-        <div><small>Adresse</small>Andreas Moser<br>St.-Georg-Straße 15<br>85250 Thalhausen<br><a href="https://www.google.com/maps/search/?api=1&amp;query=St.-Georg-Stra%C3%9Fe+15+85250+Thalhausen" target="_blank" rel="noopener">In Google Maps öffnen</a></div>
-      </div>
+      <p class="nummer"><a href="tel:+4916097743448" aria-label="Anrufen: 0160 977 43 448">0160&nbsp;977&nbsp;43&nbsp;448</a></p>
     </div>
+    <div class="daten">
+      <p>Andreas Moser<br>St.-Georg-Straße&nbsp;15<br>85250&nbsp;Thalhausen</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=St.-Georg-Stra%C3%9Fe+15+85250+Thalhausen" target="_blank" rel="noopener">In Google Maps öffnen</a>
+      <a href="mailto:andreas@gartenwelt-moser.de">andreas@gartenwelt-moser.de</a>
+    </div>
+  </div>
 
-    <form class="formular" id="formular" action="#kontakt" method="post" novalidate>
-      <h3 class="formular__titel">Anfrage schreiben</h3>
+  <form class="formular" id="formular" action="#kontakt" method="post" novalidate>
+    <h3 class="formular__titel">Anfrage schreiben</h3>
+    <div class="formular__spalte">
       <div class="formular__zeile">
         <label class="feld"><small>Name</small><input name="name" autocomplete="name" required></label>
         <label class="feld"><small>Telefon (optional)</small><input name="telefon" type="tel" autocomplete="tel"></label>
@@ -231,28 +245,32 @@
           <label class="haken"><input type="checkbox" data-leistung="Etwas anderes"> Etwas anderes</label>
         </div>
       </fieldset>
-      <label class="feld"><small>Ihre Nachricht</small><textarea name="nachricht" placeholder="Was soll gemacht werden, und wie groß ist die Fläche ungefähr?"></textarea></label>
+    </div>
+    <div class="formular__spalte">
+      <label class="feld feld--nachricht"><small>Ihre Nachricht</small><textarea name="nachricht" placeholder="Was soll gemacht werden, und wie groß ist die Fläche ungefähr?"></textarea></label>
       <div class="formular__fuss">
         <label class="haken"><input type="checkbox" name="einwilligung" required> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
         <button class="knopf" type="submit">Anfrage senden</button>
         <p class="meldung" id="meldung" aria-live="polite"></p>
         <p class="ausweich">Klappt das nicht? Schreiben Sie direkt an <a href="mailto:andreas@gartenwelt-moser.de">andreas@gartenwelt-moser.de</a>.</p>
       </div>
-    </form>
-  </div>
+    </div>
+  </form>
 </section>
 
 </main>
 
 <!-- ================================================
      ABSCHNITT: Fußzeile
-     Name, Ort und Telefon groß, Rechtliches klein.
+     Name, Ort und Telefon groß, Rechtliches klein. Die Rasenkante
+     oben drauf ist bilder/rasenkante.svg und kommt aus css/style.css
+     (.fuss::before). Sie gilt für alle drei Seiten.
      ================================================ -->
 <footer class="innen fuss">
   <div class="raster">
     <div>
       <p class="fuss__name">Gartenwelt Moser</p>
-      <p>Andreas Moser · Garten- und Landschaftsbau · St.-Georg-Straße 15, 85250 Thalhausen<br>Für Privatkunden in Thalhausen, Altomünster und Umgebung.</p>
+      <p>Andreas Moser · Garten- und Landschaftsbau<br>St.-Georg-Straße&nbsp;15, 85250&nbsp;Thalhausen<br>Für Privatkunden in Thalhausen, Altomünster und Umgebung.</p>
     </div>
     <div class="fuss__tel">
       <p>Telefon</p>
