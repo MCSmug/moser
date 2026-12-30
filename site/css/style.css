@@ -124,10 +124,18 @@ main:focus { outline: none; }
 .kopf { position: sticky; top: var(--balken, 0px); z-index: 40; background: var(--wald); color: var(--text-hell); }
 .kopf__innen { display: flex; align-items: center; gap: .6rem; min-height: var(--kopf-hoehe); }
 .marke { display: flex; align-items: center; gap: .7rem; min-height: 44px; align-self: center; padding-block: .4rem; margin-right: auto; text-decoration: none; line-height: 1.1; }
-.marke__logo { display: block; flex: none; width: auto; height: 4.25rem; }  /* bilder/logo-kopf.svg: mit feiner Kontur, damit es klein lesbar bleibt. Original: bilder/logo.svg */
-.marke span { font-size: var(--groesse-klein); color: var(--text-hell-grau); }
-@media (max-width: 1250px) { .marke span { display: none; } }
-@media (max-width: 600px) { .marke__logo { height: 3.6rem; } }
+/* Klein stehen Blatt und Name nebeneinander, damit alles lesbar bleibt. Original wie auf der Kleidung: bilder/logo.svg (Fußzeile) */
+.marke__blatt { display: block; flex: none; width: auto; height: 3.6rem; }
+.marke__text { display: grid; gap: .4rem; }
+.marke__name { display: block; width: 14.1rem; height: auto; }
+.marke__text span { font-size: var(--groesse-klein); line-height: 1; color: var(--text-hell-grau); }
+@media (max-width: 600px) {
+  .marke { gap: .5rem; }
+  .marke__blatt { height: clamp(2.2rem, 12vw, 3rem); }
+  .marke__name { width: clamp(6.3rem, calc(100vw - 14.9rem), 11rem); }
+  .marke__text span { display: none; }
+}
+@media (max-width: 340px) { .kopf .menue-knopf { padding-inline: .6rem; } }
 .navi { display: flex; align-items: center; gap: 1.5rem; margin-right: 1rem; }
 .navi a { padding-block: .65rem; text-decoration: none; font-weight: 600; font-size: var(--groesse-klein); color: var(--text-hell); }
 .kopf__tel { flex: none; min-width: 44px; min-height: 44px; padding: .4rem 1rem; }
