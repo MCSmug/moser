@@ -8,7 +8,7 @@
   /* Gartenfarben */
   --wald: #3A4A30;            /* dunkles Oliv wie der Bus: Kopf, Hero, Kontakt */
   --wald-tief: #27331F;       /* noch dunkler: Fußzeile, offenes Menü */
-  --blatt: #BCD48A;           /* Kleegrün: Logo, Haken, Beschriftungen auf Grün */
+  --blatt: #BCD48A;           /* Kleegrün: Haken, Beschriftungen auf Grün */
   --sonne: #EDB652;           /* warmes Sandgelb: nur Anrufen und Anfragen */
   --sonne-hell: #F5C871;      /* Gelb beim Darüberfahren */
   --salbei: #F1EEE6;          /* heller Naturstein: Arbeiten */
@@ -53,7 +53,7 @@
   --abschnitt: clamp(4rem, 8vw, 6rem);   /* oben und unten in jedem Abschnitt */
   --spalt: clamp(2rem, 4vw, 3.5rem);     /* Abstand zwischen den zwei Spalten */
   --radius: 0;                           /* alles eckig */
-  --kopf-hoehe: 4.5rem;
+  --kopf-hoehe: 5.05rem;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 /* ============ Ab hier nur ändern, wenn Sie wissen, was Sie tun ============ */
@@ -73,7 +73,7 @@ html {
   --fokus: var(--wald);
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media (max-width: 600px) { :root { --kopf-hoehe: 4rem; } }
+@media (max-width: 600px) { :root { --kopf-hoehe: 4.4rem; } }
 body { margin: 0; background: var(--weiss); color: var(--text); font: 400 var(--groesse-text)/1.65 var(--schrift-text); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 3px; }
@@ -123,12 +123,11 @@ main:focus { outline: none; }
 /* ---------- Kopf ---------- */
 .kopf { position: sticky; top: var(--balken, 0px); z-index: 40; background: var(--wald); color: var(--text-hell); }
 .kopf__innen { display: flex; align-items: center; gap: .6rem; min-height: var(--kopf-hoehe); }
-.marke { display: flex; align-items: center; gap: .7rem; min-height: 44px; align-self: center; padding-block: .5rem; margin-right: auto; text-decoration: none; line-height: 1.1; }
-.marke b { font: 750 var(--groesse-h3) var(--schrift-titel); letter-spacing: -0.01em; color: var(--weiss); }
-.marke__klee { width: 2.1rem; height: 2.35rem; flex: none; align-self: center; margin-right: -.05rem; fill: var(--blatt); stroke: var(--blatt); }
+.marke { display: flex; align-items: center; gap: .7rem; min-height: 44px; align-self: center; padding-block: .4rem; margin-right: auto; text-decoration: none; line-height: 1.1; }
+.marke__logo { display: block; flex: none; width: auto; height: 4.25rem; }  /* bilder/logo-kopf.svg: mit feiner Kontur, damit es klein lesbar bleibt. Original: bilder/logo.svg */
 .marke span { font-size: var(--groesse-klein); color: var(--text-hell-grau); }
 @media (max-width: 1250px) { .marke span { display: none; } }
-@media (max-width: 480px) { .marke { gap: .45rem; } .marke b { font-size: 1.125rem; } .marke__klee { width: 1.7rem; height: 1.95rem; } }
+@media (max-width: 600px) { .marke__logo { height: 3.6rem; } }
 .navi { display: flex; align-items: center; gap: 1.5rem; margin-right: 1rem; }
 .navi a { padding-block: .65rem; text-decoration: none; font-weight: 600; font-size: var(--groesse-klein); color: var(--text-hell); }
 .kopf__tel { flex: none; min-width: 44px; min-height: 44px; padding: .4rem 1rem; }
@@ -286,7 +285,7 @@ html:not(.js) .formular { display: none; }
 .fuss { position: relative; padding-block: clamp(3rem, 6vw, 4.5rem) 1.5rem; background: var(--wald-tief); color: var(--text-hell-grau); }
 /* Ruhende Rasenkante auf der Fußzeile: ragt in den Abschnitt darüber, dessen Farbe scheint zwischen den Halmen durch */
 .fuss::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 34px; background: url("../bilder/rasenkante.svg") 0 0 repeat-x; pointer-events: none; }
-.fuss__name { margin: 0 0 .5rem; font: 750 var(--groesse-zitat)/1.05 var(--schrift-titel); letter-spacing: -0.02em; color: var(--weiss); }
+.fuss__logo { display: block; width: min(20rem, 100%); height: auto; margin: 0 0 1.25rem; }
 .fuss__tel p { margin: 0; }
 .fuss__tel a { display: inline-flex; align-items: center; min-height: 44px; font: 750 var(--groesse-zitat)/1.05 var(--schrift-titel); letter-spacing: -0.02em; color: var(--weiss); text-decoration: none; }
 .fuss__recht { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; margin-top: clamp(2.5rem, 6vw, 4.5rem); font-size: var(--groesse-klein); }

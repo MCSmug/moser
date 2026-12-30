@@ -40,7 +40,7 @@ for datei in ("index.html", "arbeiten.html", "impressum.html", "datenschutz.html
 s = (ZIEL / "impressum.html").read_text(encoding="utf-8")
 s = re.sub(r'(<main[^>]*>).*?</main>', r'\1\n  <h1>Diese Seite gibt es nicht</h1>\n  <p>Vielleicht hat sich die Adresse geändert. Auf der <a href="/">Startseite</a> finden Sie alles, oder Sie rufen kurz an: <a href="tel:+4916097743448">0160 977 43 448</a>.</p>\n</main>', s, flags=re.S)
 s = s.replace("<title>Impressum", "<title>Seite nicht gefunden").replace('href="./"', 'href="/"')
-s = re.sub(r'(href|src)="(css/|js/|favicon|impressum|datenschutz)', r'\1="/\2', s)
+s = re.sub(r'(href|src)="(css/|js/|bilder/|favicon|impressum|datenschutz)', r'\1="/\2', s)
 (ZIEL / "404.html").write_text(s, encoding="utf-8")
 
 (ZIEL / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n")
