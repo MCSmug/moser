@@ -99,6 +99,7 @@ main:focus { outline: none; }
 /* Inhalt mittig, Farbflächen gehen über die ganze Breite */
 .innen { padding-inline: var(--rand); }
 .abschnitt { padding-block: var(--abschnitt); }
+.abschnitt[id] { scroll-margin-top: calc(2rem - var(--abschnitt)); }   /* Sprung aus dem Menü: Überschrift direkt unter dem Kopf */
 
 /* Das Raster der Seite: sieben zu fünf */
 .raster { display: grid; grid-template-columns: 7fr 5fr; gap: var(--spalt); }
@@ -146,6 +147,8 @@ main:focus { outline: none; }
   .navi { display: none; position: absolute; left: 0; right: 0; top: 100%; margin: 0; flex-direction: column; align-items: stretch; gap: 0; padding: .25rem var(--rand) 1.25rem; background: var(--wald-tief); box-shadow: 0 12px 24px rgba(0, 0, 0, .3); }
   .navi.offen { display: flex; }
   .navi a { padding-block: .85rem; }
+  .navi a + a { border-top: 1px solid rgba(255, 255, 255, .14); }
+  .menue-knopf[aria-expanded="true"] { background: var(--text-hell); border-color: var(--text-hell); color: var(--wald); }   /* Menü ist offen */
 }
 @media (max-width: 420px) { .kopf__tel span { display: none; } .kopf__tel { width: 44px; padding: 0; } }
 
@@ -155,6 +158,7 @@ html:not(.js) .menue-knopf { display: none; }
   html:not(.js) .kopf { position: relative; top: 0; }
   html:not(.js) .kopf__innen { flex-wrap: wrap; padding-bottom: .5rem; }
   html:not(.js) .navi { display: flex; position: static; order: 3; width: 100%; flex-direction: row; flex-wrap: wrap; gap: 0 1.25rem; padding: 0; box-shadow: none; background: none; }
+  html:not(.js) .navi a + a { border-top: 0; }
 }
 
 /* ---------- Hero: Text links, Foto bis an den rechten Rand ---------- */

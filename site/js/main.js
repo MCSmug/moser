@@ -26,6 +26,10 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && navi.classList.contains("offen")) { schliessen(); knopf.focus(); }
     });
+    // Tap outside the header closes the menu
+    document.addEventListener("click", function (e) {
+      if (navi.classList.contains("offen") && !e.target.closest(".kopf")) schliessen();
+    });
     window.addEventListener("scroll", function () {
       if (navi.classList.contains("offen") && Math.abs(window.scrollY - menueY) > 40) schliessen();
     }, { passive: true });
